@@ -2,10 +2,12 @@
 
 Web client of [RunCloud – AI Running Coach](https://github.com/BeFaster-MaliMedved/runcloud-infrastructure).
 
-> **Status: Milestone 2 (authentication and user profile).** Sign-up, sign-in and sign-out with
-> Microsoft Entra External ID, protected routes, onboarding, profile and running preferences,
-> and an availability page. Training plans, activities, progress and the AI coach are
-> navigation placeholders for later milestones.
+> **Status: Milestone 3 (activities).** Everything from Milestone 2 (Entra External ID sign-in,
+> onboarding, preferences, availability) plus: **Garmin connection** (own Personal API key or
+> demo data scenarios, status, Sync now with live job progress, sync history, disconnect),
+> **activity history** (sorting, source filter, pagination, Garmin/Demo/Manual badges),
+> **activity details**, and **manual entry** with live pace calculation. Training plans,
+> progress and the AI coach remain placeholders.
 
 ## Tech
 
@@ -15,13 +17,14 @@ React 19 · TypeScript (strict) · Vite · Tailwind CSS 4 · React Router · MSA
 
 ```
 src/
-├── api/          # gateway client (client.ts: bearer token, error envelope), users API, health
+├── api/          # gateway client (client.ts: bearer token, error envelope), users and activities APIs, health
 ├── auth/         # AuthContext (app-facing), MSAL adapter, MSAL config, ProtectedRoute
 ├── components/   # layout, navigation, forms, feedback states, status cards
-├── domain/       # User Service types and client-side validation (weekdays 1=Mon..7=Sun)
-├── hooks/        # useAsync, useUsersApi, useBackendStatus
-├── pages/        # Landing, Dashboard, Onboarding, Settings, Availability, placeholders
-├── test/         # setup, fake auth, fake User Service backend
+├── domain/       # service types, formatting (distance, duration, pace) and client-side validation
+├── hooks/        # useAsync, useUsersApi, useActivitiesApi, useBackendStatus
+├── pages/        # Landing, Dashboard, Onboarding, Settings, Availability, Garmin, Activities,
+│                 # ActivityDetail, ManualActivity, placeholders
+├── test/         # setup, fake auth, fake User and Activity Service backends
 ├── routes.tsx    # route tree (public + protected)
 ├── config.ts     # VITE_* configuration
 └── main.tsx      # MSAL initialization, then render
@@ -45,8 +48,10 @@ credentials. Components use the `AuthContext` abstraction (`useAuth()`), never M
 | API calls | `acquireTokenSilent` for the API scope → `Authorization: Bearer …`; on `InteractionRequiredAuthError`, `acquireTokenRedirect` |
 | Token cache | `sessionStorage` (cleared when the tab session ends) |
 
-Routes under `/dashboard`, `/onboarding`, `/settings`, `/availability` (and the placeholders)
-are protected. New users are sent to onboarding until they finish or skip it.
+Routes under `/dashboard`, `/onboarding`, `/settings`, `/availability`, `/garmin`,
+`/activities`, `/activities/new`, `/activities/:id` (and the placeholders) are protected.
+The Garmin Personal API key is typed into a password field, sent once to
+`POST /api/activities/v1/connection` and never stored or shown by the frontend. New users are sent to onboarding until they finish or skip it.
 
 | Variable | Example |
 |---|---|

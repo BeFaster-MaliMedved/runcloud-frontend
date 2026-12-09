@@ -2,10 +2,14 @@ import type { RouteObject } from "react-router";
 
 import { ProtectedRoute } from "./auth/ProtectedRoute";
 import { Layout } from "./components/Layout";
+import { ActivitiesPage } from "./pages/ActivitiesPage";
+import { ActivityDetailPage } from "./pages/ActivityDetailPage";
 import { AvailabilityPage } from "./pages/AvailabilityPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { DevSignInPage } from "./pages/DevSignInPage";
+import { GarminPage } from "./pages/GarminPage";
 import { LandingPage } from "./pages/LandingPage";
+import { ManualActivityPage } from "./pages/ManualActivityPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { OnboardingPage } from "./pages/OnboardingPage";
 import { SettingsPage } from "./pages/SettingsPage";
@@ -33,12 +37,10 @@ export const routes: RouteObject[] = [
               />
             ),
           },
-          {
-            path: "activities",
-            element: (
-              <UpcomingPage title="Activities" description="Your runs, synced from Garmin Connect." />
-            ),
-          },
+          { path: "activities", element: <ActivitiesPage /> },
+          { path: "activities/new", element: <ManualActivityPage /> },
+          { path: "activities/:activityId", element: <ActivityDetailPage /> },
+          { path: "garmin", element: <GarminPage /> },
           {
             path: "progress",
             element: (

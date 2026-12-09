@@ -11,7 +11,8 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 const NAV_ITEMS = [
   { to: "/dashboard", label: "Dashboard", upcoming: false },
   { to: "/plan", label: "Training Plan", upcoming: true },
-  { to: "/activities", label: "Activities", upcoming: true },
+  { to: "/activities", label: "Activities", upcoming: false },
+  { to: "/garmin", label: "Garmin", upcoming: false },
   { to: "/progress", label: "Progress", upcoming: true },
   { to: "/coach", label: "AI Coach", upcoming: true },
   { to: "/availability", label: "Availability", upcoming: false },
