@@ -58,6 +58,22 @@ These are public identifiers (no secrets). If any is empty, the app runs with si
 *not configured*. Setup steps: `runcloud-infrastructure/docs/authentication/entra-external-id-setup.md`.
 The redirect URI is the app origin with a trailing slash (`http://localhost:3000/` in the stack).
 
+### Development sign-in (no Entra tenant)
+
+For local testing before the Entra tenant exists, `make up-devauth` in `runcloud-infrastructure`
+builds the frontend with `VITE_DEV_AUTH_URL=http://localhost:8099`. *Sign in* then opens
+`/dev-sign-in`, where any username gets a token from the local **test** identity provider (the
+same username always maps to the same profile). A red banner marks this mode.
+
+Safeguards:
+- the URL must be `http://localhost` or `http://127.0.0.1`, and the page must be opened on
+  localhost;
+- the mode is ignored when `VITE_ENTRA_*` is configured;
+- the services trust these tokens only when they run with `APP_ENV=test`, which only the test
+  overlays set.
+
+`make up` returns to Entra mode.
+
 ## Development
 
 Requires Node.js ≥ 22.12.

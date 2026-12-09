@@ -76,6 +76,7 @@ export function MsalAuthProvider({ entra, children }: { entra: EntraConfig; chil
 
   const value = useMemo<AuthContextValue>(
     () => ({
+      mode: "entra",
       status,
       account: account ? { name: account.name ?? null, username: account.username || null } : null,
       error,

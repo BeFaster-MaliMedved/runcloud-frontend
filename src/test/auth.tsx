@@ -8,6 +8,7 @@ import { routes } from "../routes";
 /** A fake AuthContext: no MSAL, no Microsoft calls. */
 export function fakeAuth(overrides: Partial<AuthContextValue> = {}): AuthContextValue {
   return {
+    mode: "entra",
     status: "authenticated",
     account: { name: "Test Runner", username: "runner@example.com" },
     error: null,

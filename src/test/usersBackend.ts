@@ -20,6 +20,7 @@ export function fakeUsersBackend(initial: { onboarded?: boolean } = {}) {
       long_run_day: null,
       weekly_run_count: null,
       distance_unit: "km",
+      updated_at: "2026-12-01T10:00:00Z",
     } as Preferences,
     periods: [] as Unavailability[],
     authorization: [] as (string | null)[],
@@ -52,7 +53,21 @@ export function fakeUsersBackend(initial: { onboarded?: boolean } = {}) {
       return Promise.resolve(jsonResponse(200, state.preferences));
     }
     if (path === "/preferences" && method === "PUT") {
-      state.preferences = body as Preferences;
+      // Like the real API (extra="forbid"): unknown fields are a validation error.
+      const allowed = ["experience_level", "training_days", "long_run_day", "weekly_run_count", "distance_unit"];
+      const extra = Object.keys(body as object).filter((key) => !allowed.includes(key));
+      if (extra.length > 0) {
+        return Promise.resolve(
+          jsonResponse(422, {
+            error: {
+              code: "validation_error",
+              message: "Request validation failed.",
+              details: extra.map(() => ({ msg: "Extra inputs are not permitted" })),
+            },
+          }),
+        );
+      }
+      state.preferences = { ...(body as Preferences), updated_at: "2026-12-09T10:00:00Z" };
       return Promise.resolve(jsonResponse(200, state.preferences));
     }
     if (path === "/unavailability" && method === "GET") {

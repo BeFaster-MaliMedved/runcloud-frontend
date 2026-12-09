@@ -30,6 +30,8 @@ export interface Preferences {
   long_run_day: Weekday | null;
   weekly_run_count: number | null;
   distance_unit: DistanceUnit;
+  /** Returned by the API; never sent back. */
+  updated_at?: string;
 }
 
 export interface Unavailability {

@@ -18,6 +18,8 @@ export interface AuthAccount {
  * so tests can provide a fake and the identity provider stays replaceable.
  */
 export interface AuthContextValue {
+  /** Which sign-in is active: Microsoft Entra, development (test identity provider), or none. */
+  mode: "entra" | "dev" | "none";
   status: AuthStatus;
   account: AuthAccount | null;
   /** Last sign-in/sign-out failure, shown to the user. */
@@ -27,6 +29,8 @@ export interface AuthContextValue {
   logout: () => Promise<void>;
   /** An access token for the RunCloud API (silently renewed; may redirect to sign in again). */
   getAccessToken: () => Promise<string>;
+  /** Development sign-in only: get a test token for `username`. */
+  devSignIn?: (username: string, displayName: string) => Promise<void>;
 }
 
 export class AuthenticationRequiredError extends Error {
@@ -40,6 +44,7 @@ const notConfigured = (): Promise<never> =>
   Promise.reject(new Error("Sign-in is not configured for this build."));
 
 export const NOT_CONFIGURED_AUTH: AuthContextValue = {
+  mode: "none",
   status: "not-configured",
   account: null,
   error: null,

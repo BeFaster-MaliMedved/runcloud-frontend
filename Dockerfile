@@ -13,10 +13,13 @@ ARG VITE_API_BASE_URL=http://localhost:8000
 ARG VITE_ENTRA_CLIENT_ID=""
 ARG VITE_ENTRA_AUTHORITY=""
 ARG VITE_ENTRA_API_SCOPE=""
+# Development sign-in (local test identity provider); set only by compose.devauth.yaml.
+ARG VITE_DEV_AUTH_URL=""
 ENV VITE_API_BASE_URL=${VITE_API_BASE_URL} \
     VITE_ENTRA_CLIENT_ID=${VITE_ENTRA_CLIENT_ID} \
     VITE_ENTRA_AUTHORITY=${VITE_ENTRA_AUTHORITY} \
-    VITE_ENTRA_API_SCOPE=${VITE_ENTRA_API_SCOPE}
+    VITE_ENTRA_API_SCOPE=${VITE_ENTRA_API_SCOPE} \
+    VITE_DEV_AUTH_URL=${VITE_DEV_AUTH_URL}
 RUN npm run build
 
 # ---- runtime: unprivileged nginx serving the bundle on port 8080

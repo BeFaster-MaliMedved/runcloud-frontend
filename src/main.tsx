@@ -7,7 +7,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { AppAuthProvider } from "./auth/AppAuthProvider";
 import { createMsalInstance, trackActiveAccount } from "./auth/msalConfig";
-import { config } from "./config";
+import { config, isLocalPage } from "./config";
 
 async function start(): Promise<void> {
   const container = document.getElementById("root");
@@ -24,7 +24,11 @@ async function start(): Promise<void> {
 
   createRoot(container).render(
     <StrictMode>
-      <AppAuthProvider entra={config.entra} instance={msal}>
+      <AppAuthProvider
+        entra={config.entra}
+        instance={msal}
+        devAuthUrl={isLocalPage(window.location.hostname) ? config.devAuthUrl : null}
+      >
         <App />
       </AppAuthProvider>
     </StrictMode>,

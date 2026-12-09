@@ -4,6 +4,7 @@ import { ProtectedRoute } from "./auth/ProtectedRoute";
 import { Layout } from "./components/Layout";
 import { AvailabilityPage } from "./pages/AvailabilityPage";
 import { DashboardPage } from "./pages/DashboardPage";
+import { DevSignInPage } from "./pages/DevSignInPage";
 import { LandingPage } from "./pages/LandingPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { OnboardingPage } from "./pages/OnboardingPage";
@@ -15,6 +16,7 @@ export const routes: RouteObject[] = [
     element: <Layout />,
     children: [
       { index: true, element: <LandingPage /> },
+      { path: "dev-sign-in", element: <DevSignInPage /> },
       {
         element: <ProtectedRoute />,
         children: [
