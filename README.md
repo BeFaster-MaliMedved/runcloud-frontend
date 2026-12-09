@@ -2,32 +2,61 @@
 
 Web client of [RunCloud – AI Running Coach](https://github.com/BeFaster-MaliMedved/runcloud-infrastructure).
 
-> **Status: Milestone 1 (foundation).** A development landing page with RunCloud branding, a
-> navigation placeholder and a live backend connectivity panel. Sign-in, plans, calendar,
-> statistics and the AI coach arrive in later milestones.
+> **Status: Milestone 2 (authentication and user profile).** Sign-up, sign-in and sign-out with
+> Microsoft Entra External ID, protected routes, onboarding, profile and running preferences,
+> and an availability page. Training plans, activities, progress and the AI coach are
+> navigation placeholders for later milestones.
 
 ## Tech
 
-React 19 · TypeScript (strict) · Vite · Tailwind CSS 4 · React Router · Vitest + Testing Library · ESLint
+React 19 · TypeScript (strict) · Vite · Tailwind CSS 4 · React Router · MSAL React/Browser 5 · Vitest + Testing Library · ESLint
 
 ## Structure
 
 ```
 src/
-├── api/          # gateway client (client.ts), service list, health checks
-├── components/   # layout, navigation, status cards
-├── hooks/        # useBackendStatus
-├── pages/        # route-level pages (HomePage, NotFoundPage)
-├── types/        # shared TypeScript types
-├── test/         # test setup and fetch helpers
-├── App.tsx       # routing
+├── api/          # gateway client (client.ts: bearer token, error envelope), users API, health
+├── auth/         # AuthContext (app-facing), MSAL adapter, MSAL config, ProtectedRoute
+├── components/   # layout, navigation, forms, feedback states, status cards
+├── domain/       # User Service types and client-side validation (weekdays 1=Mon..7=Sun)
+├── hooks/        # useAsync, useUsersApi, useBackendStatus
+├── pages/        # Landing, Dashboard, Onboarding, Settings, Availability, placeholders
+├── test/         # setup, fake auth, fake User Service backend
+├── routes.tsx    # route tree (public + protected)
 ├── config.ts     # VITE_* configuration
-└── main.tsx
+└── main.tsx      # MSAL initialization, then render
 ```
 
 The frontend talks **only to the Kong gateway** (`VITE_API_BASE_URL`), never to individual
 services. The home page calls `GET <gateway>/api/<service>/health/ready` for all five services
 and shows *Operational*, *Not ready* (service up, a dependency down) or *Unreachable*.
+
+## Authentication
+
+Sign-in uses **Microsoft Entra External ID** with MSAL React: Authorization Code Flow with PKCE
+via full-page redirects. The app never sees the user's password: the Entra-hosted page collects
+credentials. Components use the `AuthContext` abstraction (`useAuth()`), never MSAL directly.
+
+| Action | Implementation |
+|---|---|
+| Sign in | `loginRedirect` with `openid profile offline_access <API scope>` |
+| Create account | `loginRedirect` with `prompt: "create"` (opens the sign-up page of the user flow) |
+| Sign out | `logoutRedirect`, back to `/` |
+| API calls | `acquireTokenSilent` for the API scope → `Authorization: Bearer …`; on `InteractionRequiredAuthError`, `acquireTokenRedirect` |
+| Token cache | `sessionStorage` (cleared when the tab session ends) |
+
+Routes under `/dashboard`, `/onboarding`, `/settings`, `/availability` (and the placeholders)
+are protected. New users are sent to onboarding until they finish or skip it.
+
+| Variable | Example |
+|---|---|
+| `VITE_ENTRA_CLIENT_ID` | Application (client) ID of the *RunCloud Web* SPA registration |
+| `VITE_ENTRA_AUTHORITY` | `https://<tenant-subdomain>.ciamlogin.com/` |
+| `VITE_ENTRA_API_SCOPE` | `api://<RunCloud API client ID>/RunCloud.Access` |
+
+These are public identifiers (no secrets). If any is empty, the app runs with sign-in shown as
+*not configured*. Setup steps: `runcloud-infrastructure/docs/authentication/entra-external-id-setup.md`.
+The redirect URI is the app origin with a trailing slash (`http://localhost:3000/` in the stack).
 
 ## Development
 
@@ -44,7 +73,7 @@ npm run dev                    # http://localhost:5173 (needs the stack's Kong r
 | `npm run dev` | Vite dev server with hot reload on port 5173 |
 | `npm run lint` | ESLint (type-aware) |
 | `npm run typecheck` | TypeScript project check |
-| `npm test` | Component and API tests (Vitest, jsdom); no backend needed |
+| `npm test` | Component, auth and API tests (Vitest, jsdom); MSAL and the backend are mocked |
 | `npm run build` | Type check and production build to `dist/` |
 
 Kong allows CORS from `http://localhost:5173` and `http://localhost:3000`.
@@ -52,7 +81,11 @@ Kong allows CORS from `http://localhost:5173` and `http://localhost:3000`.
 ## Docker
 
 ```bash
-docker build --build-arg VITE_API_BASE_URL=http://localhost:8000 -t runcloud/frontend:dev .
+docker build --build-arg VITE_API_BASE_URL=http://localhost:8000 \
+  --build-arg VITE_ENTRA_CLIENT_ID=<spa-client-id> \
+  --build-arg VITE_ENTRA_AUTHORITY=https://<subdomain>.ciamlogin.com/ \
+  --build-arg VITE_ENTRA_API_SCOPE=api://<api-client-id>/RunCloud.Access \
+  -t runcloud/frontend:dev .
 docker run --rm -p 3000:8080 runcloud/frontend:dev
 ```
 

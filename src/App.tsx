@@ -1,18 +1,8 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
 
-import { Layout } from "./components/Layout";
-import { HomePage } from "./pages/HomePage";
-import { NotFoundPage } from "./pages/NotFoundPage";
+import { routes } from "./routes";
 
-const router = createBrowserRouter([
-  {
-    element: <Layout />,
-    children: [
-      { index: true, element: <HomePage /> },
-      { path: "*", element: <NotFoundPage /> },
-    ],
-  },
-]);
+const router = createBrowserRouter(routes);
 
 export function App() {
   return <RouterProvider router={router} />;

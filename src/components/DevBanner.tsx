@@ -2,8 +2,8 @@ export function DevBanner() {
   return (
     <div role="note" className="bg-ember-400/15 text-center text-sm text-orange-900">
       <p className="mx-auto max-w-6xl px-4 py-2">
-        <strong className="font-semibold">Development build</strong> · Milestone 1 foundation.
-        Sign-in, training plans and coaching are not available yet.
+        <strong className="font-semibold">Development build</strong> · Milestone 2: accounts,
+        profile and availability. Training plans, activities and coaching come later.
       </p>
     </div>
   );
