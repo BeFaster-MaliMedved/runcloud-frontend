@@ -75,6 +75,7 @@ export interface SyncJob {
   imported_count: number;
   updated_count: number;
   skipped_count: number;
+  deleted_count: number;
   error_summary: string | null;
   retry_count: number;
   next_attempt_at: string | null;

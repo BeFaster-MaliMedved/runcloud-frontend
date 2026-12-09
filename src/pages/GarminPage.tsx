@@ -191,7 +191,9 @@ export function GarminPage() {
           setJob(null);
           setNotice(
             current.status === "completed"
-              ? `Sync finished: ${current.imported_count} new, ${current.updated_count} updated.`
+              ? `Sync finished: ${current.imported_count} new, ${current.updated_count} updated${
+                  current.deleted_count > 0 ? `, ${String(current.deleted_count)} removed` : ""
+                }.`
               : null,
           );
           reloadAll();

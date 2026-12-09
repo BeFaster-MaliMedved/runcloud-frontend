@@ -40,6 +40,7 @@ export function SyncJobStatus({
         <span className="text-slate-600">
           {job.imported_count} new · {job.updated_count} updated ·{" "}
           {job.skipped_count} skipped
+          {job.deleted_count > 0 && ` · ${String(job.deleted_count)} removed`}
         </span>
       )}
       {!compact && job.retry_count > 0 && (

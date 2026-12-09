@@ -188,6 +188,19 @@ describe("Garmin connection", () => {
     expect(await screen.findByLabelText("Sync Failed")).toHaveTextContent("Demo: Garmin rate limit reached.");
   });
 
+  it("reports runs removed because they were deleted in Garmin", async () => {
+    const backend = fakeActivitiesBackend({
+      connection: { status: "connected", provider: "garmin_personal" },
+    });
+    backend.state.jobOutcome = { status: "completed", imported_count: 0, deleted_count: 2 };
+    renderApp("/garmin");
+
+    await userEvent.click(await screen.findByRole("button", { name: "Sync now" }));
+
+    expect(await screen.findByText("Sync finished: 0 new, 0 updated, 2 removed.")).toBeInTheDocument();
+    expect(await screen.findByLabelText("Sync Completed")).toHaveTextContent("2 removed");
+  });
+
   it("explains when reconnection is required and disables sync", async () => {
     fakeActivitiesBackend({
       connection: {

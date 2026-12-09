@@ -52,6 +52,7 @@ function makeJob(overrides: Partial<SyncJob> = {}): SyncJob {
     imported_count: 0,
     updated_count: 0,
     skipped_count: 0,
+    deleted_count: 0,
     error_summary: null,
     retry_count: 0,
     next_attempt_at: null,
