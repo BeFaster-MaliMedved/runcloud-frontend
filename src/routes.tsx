@@ -18,7 +18,6 @@ import { PlanHistoryPage } from "./pages/PlanHistoryPage";
 import { RaceGoalPage } from "./pages/RaceGoalPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { TrainingPlanPage } from "./pages/TrainingPlanPage";
-import { UpcomingPage } from "./pages/UpcomingPage";
 import { WorkoutPage } from "./pages/WorkoutPage";
 
 export const routes: RouteObject[] = [
@@ -44,10 +43,9 @@ export const routes: RouteObject[] = [
           { path: "activities/:activityId", element: <ActivityDetailPage /> },
           { path: "garmin", element: <GarminPage /> },
           {
+            // Loaded on demand: the chart library stays out of the main bundle.
             path: "progress",
-            element: (
-              <UpcomingPage title="Progress" description="Weekly volume, pace trends and plan adherence." />
-            ),
+            lazy: async () => ({ Component: (await import("./pages/ProgressPage")).ProgressPage }),
           },
           { path: "coach", element: <CoachPage /> },
           { path: "coach/:conversationId", element: <CoachPage /> },

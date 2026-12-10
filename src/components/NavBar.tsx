@@ -13,7 +13,7 @@ const NAV_ITEMS = [
   { to: "/plan", label: "Training Plan", upcoming: false },
   { to: "/activities", label: "Activities", upcoming: false },
   { to: "/garmin", label: "Garmin", upcoming: false },
-  { to: "/progress", label: "Progress", upcoming: true },
+  { to: "/progress", label: "Progress", upcoming: false },
   { to: "/coach", label: "AI Coach", upcoming: false },
   { to: "/availability", label: "Availability", upcoming: false },
   { to: "/settings", label: "Settings", upcoming: false },
