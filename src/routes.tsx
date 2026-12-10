@@ -5,6 +5,7 @@ import { Layout } from "./components/Layout";
 import { ActivitiesPage } from "./pages/ActivitiesPage";
 import { ActivityDetailPage } from "./pages/ActivityDetailPage";
 import { AvailabilityPage } from "./pages/AvailabilityPage";
+import { CoachPage } from "./pages/CoachPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { DevSignInPage } from "./pages/DevSignInPage";
 import { DraftPage } from "./pages/DraftPage";
@@ -48,15 +49,8 @@ export const routes: RouteObject[] = [
               <UpcomingPage title="Progress" description="Weekly volume, pace trends and plan adherence." />
             ),
           },
-          {
-            path: "coach",
-            element: (
-              <UpcomingPage
-                title="AI Coach"
-                description="Ask questions about your training and get plan adjustments."
-              />
-            ),
-          },
+          { path: "coach", element: <CoachPage /> },
+          { path: "coach/:conversationId", element: <CoachPage /> },
         ],
       },
       { path: "*", element: <NotFoundPage /> },

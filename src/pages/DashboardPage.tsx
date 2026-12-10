@@ -73,7 +73,10 @@ export function DashboardPage() {
       </div>
 
       <section className="rounded-2xl border border-dashed border-slate-300 p-6 text-sm text-slate-600">
-        Your training plan, synced activities and AI coach will appear here in upcoming releases.
+        Your <Link to="/plan" className="font-medium text-pine-800 underline">training plan</Link>,{" "}
+        <Link to="/activities" className="font-medium text-pine-800 underline">activities</Link> and{" "}
+        <Link to="/coach" className="font-medium text-pine-800 underline">AI Coach</Link> are ready. Progress
+        analytics follow in a later release.
       </section>
     </div>
   );

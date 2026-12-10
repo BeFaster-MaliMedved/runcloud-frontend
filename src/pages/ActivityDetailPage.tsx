@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 
 import { Button } from "../components/Button";
+import { FeedbackForm } from "../components/coach/FeedbackForm";
 import { ErrorMessage, LoadingState } from "../components/Feedback";
 import { ManualActivityForm } from "../components/ManualActivityForm";
 import { SourceBadge } from "../components/SourceBadge";
@@ -15,6 +16,7 @@ import {
 } from "../domain/activities";
 import { useActivitiesApi } from "../hooks/useActivitiesApi";
 import { useAsync } from "../hooks/useAsync";
+import { useCoachApi } from "../hooks/useCoachApi";
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
@@ -24,6 +26,32 @@ function Metric({ label, value }: { label: string; value: string }) {
       </dt>
       <dd className="mt-1 text-lg font-semibold text-slate-900">{value}</dd>
     </div>
+  );
+}
+
+function FeedbackSection({ activityId }: { activityId: string }) {
+  const coach = useCoachApi();
+  const state = useAsync(() => coach.feedbackFor(activityId), [coach, activityId]);
+  const existing = state.data?.items[0] ?? null;
+  return (
+    <section aria-label="How did it feel?" className="rounded-2xl border border-slate-200 bg-white p-6">
+      <h2 className="text-lg font-semibold text-slate-900">How did it feel?</h2>
+      <p className="mb-4 text-sm text-slate-600">Your AI Coach uses this feedback when you chat.</p>
+      {state.loading ? (
+        <LoadingState />
+      ) : state.error !== null ? (
+        <ErrorMessage error={state.error} onRetry={state.reload} />
+      ) : (
+        <FeedbackForm
+          api={coach}
+          activityId={activityId}
+          existing={existing}
+          onSaved={(feedback) => {
+            state.setData({ items: [feedback], total: 1, page: 1, page_size: 20 });
+          }}
+        />
+      )}
+    </section>
   );
 }
 
@@ -175,6 +203,7 @@ export function ActivityDetailPage() {
           ) : (
             <Details activity={activity} />
           )}
+          <FeedbackSection activityId={activity.id} />
         </>
       )}
     </div>

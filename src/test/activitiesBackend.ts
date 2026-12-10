@@ -216,6 +216,9 @@ export function fakeActivitiesBackend(initial: { activities?: Activity[]; connec
   const fetchMock = vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
     const url = new URL(input instanceof Request ? input.url : input.toString());
     const body: unknown = init?.body ? JSON.parse(init.body as string) : undefined;
+    if (url.pathname === "/api/coach/v1/feedback") {
+      return Promise.resolve(jsonResponse(200, { items: [], total: 0, page: 1, page_size: 20 }));
+    }
     if (!url.toString().startsWith(BASE)) {
       return Promise.resolve(jsonResponse(200, { status: "ok", service: "x", checks: {} }));
     }

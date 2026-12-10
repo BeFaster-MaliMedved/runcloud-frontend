@@ -364,6 +364,7 @@ export const EVENT_LABELS: Record<string, string> = {
   "plan.archived": "Archived",
   "plan.completed": "Completed",
   "plan.restored": "Restored",
+  "plan.proposal_applied": "AI Coach change",
   "workout.added": "Workout added",
   "workout.updated": "Workout changed",
   "workout.rescheduled": "Workout moved",
