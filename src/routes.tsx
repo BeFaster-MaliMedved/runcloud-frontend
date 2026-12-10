@@ -7,13 +7,18 @@ import { ActivityDetailPage } from "./pages/ActivityDetailPage";
 import { AvailabilityPage } from "./pages/AvailabilityPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { DevSignInPage } from "./pages/DevSignInPage";
+import { DraftPage } from "./pages/DraftPage";
 import { GarminPage } from "./pages/GarminPage";
 import { LandingPage } from "./pages/LandingPage";
 import { ManualActivityPage } from "./pages/ManualActivityPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { OnboardingPage } from "./pages/OnboardingPage";
+import { PlanHistoryPage } from "./pages/PlanHistoryPage";
+import { RaceGoalPage } from "./pages/RaceGoalPage";
 import { SettingsPage } from "./pages/SettingsPage";
+import { TrainingPlanPage } from "./pages/TrainingPlanPage";
 import { UpcomingPage } from "./pages/UpcomingPage";
+import { WorkoutPage } from "./pages/WorkoutPage";
 
 export const routes: RouteObject[] = [
   {
@@ -28,15 +33,11 @@ export const routes: RouteObject[] = [
           { path: "onboarding", element: <OnboardingPage /> },
           { path: "settings", element: <SettingsPage /> },
           { path: "availability", element: <AvailabilityPage /> },
-          {
-            path: "plan",
-            element: (
-              <UpcomingPage
-                title="Training Plan"
-                description="A personalised plan built from your goals, preferences and availability."
-              />
-            ),
-          },
+          { path: "plan", element: <TrainingPlanPage /> },
+          { path: "plan/race", element: <RaceGoalPage /> },
+          { path: "plan/drafts/:draftId", element: <DraftPage /> },
+          { path: "plan/:planId/workouts/:workoutId", element: <WorkoutPage /> },
+          { path: "plan/:planId/history", element: <PlanHistoryPage /> },
           { path: "activities", element: <ActivitiesPage /> },
           { path: "activities/new", element: <ManualActivityPage /> },
           { path: "activities/:activityId", element: <ActivityDetailPage /> },

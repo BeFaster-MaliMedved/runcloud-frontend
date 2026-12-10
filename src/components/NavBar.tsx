@@ -10,7 +10,7 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 /** Main areas; `upcoming` ones are placeholders for later milestones. */
 const NAV_ITEMS = [
   { to: "/dashboard", label: "Dashboard", upcoming: false },
-  { to: "/plan", label: "Training Plan", upcoming: true },
+  { to: "/plan", label: "Training Plan", upcoming: false },
   { to: "/activities", label: "Activities", upcoming: false },
   { to: "/garmin", label: "Garmin", upcoming: false },
   { to: "/progress", label: "Progress", upcoming: true },

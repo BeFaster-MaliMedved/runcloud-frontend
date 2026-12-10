@@ -2,12 +2,15 @@
 
 Web client of [RunCloud – AI Running Coach](https://github.com/BeFaster-MaliMedved/runcloud-infrastructure).
 
-> **Status: Milestone 3 (activities).** Everything from Milestone 2 (Entra External ID sign-in,
-> onboarding, preferences, availability) plus: **Garmin connection** (own Personal API key or
-> demo data scenarios, status, Sync now with live job progress, sync history, disconnect),
-> **activity history** (sorting, source filter, pagination, Garmin/Demo/Manual badges),
-> **activity details**, and **manual entry** with live pace calculation. Training plans,
-> progress and the AI coach remain placeholders.
+> **Status: Milestone 4 (training plans).** Everything from Milestones 2–3 (sign-in,
+> onboarding, preferences, availability, Garmin/demo connection, activities) plus the **training
+> plan**: race goal setup (training days come from the user's preferences), plan generation with
+> live job progress, warnings, errors and retry, **draft preview** with explicit accept/discard
+> (and confirmation before replacing an active plan), a **week/month calendar** with workout
+> types and states, **workout editing** (date, type, title, distance, pace) with a dry-run review
+> of warnings before saving and clear handling of version conflicts, manual completion, removal
+> with confirmation, **plan history** with comparison and restore confirmation, and **suggested
+> activity matches** to confirm or reject. Progress and the AI coach remain placeholders.
 
 ## Tech
 
@@ -17,14 +20,16 @@ React 19 · TypeScript (strict) · Vite · Tailwind CSS 4 · React Router · MSA
 
 ```
 src/
-├── api/          # gateway client (client.ts: bearer token, error envelope), users and activities APIs, health
+├── api/          # gateway client (client.ts: bearer token, error envelope), users, activities and training APIs, health
 ├── auth/         # AuthContext (app-facing), MSAL adapter, MSAL config, ProtectedRoute
-├── components/   # layout, navigation, forms, feedback states, status cards
+├── components/   # layout, navigation, forms, feedback states, status cards; training/ (calendar,
+│                 # generation panel, match suggestions)
 ├── domain/       # service types, formatting (distance, duration, pace) and client-side validation
-├── hooks/        # useAsync, useUsersApi, useActivitiesApi, useBackendStatus
+├── hooks/        # useAsync, useUsersApi, useActivitiesApi, useTrainingApi, useBackendStatus
 ├── pages/        # Landing, Dashboard, Onboarding, Settings, Availability, Garmin, Activities,
-│                 # ActivityDetail, ManualActivity, placeholders
-├── test/         # setup, fake auth, fake User and Activity Service backends
+│                 # ActivityDetail, ManualActivity, TrainingPlan, RaceGoal, Draft, Workout,
+│                 # PlanHistory, placeholders
+├── test/         # setup, fake auth, fake User, Activity and Training Plan Service backends
 ├── routes.tsx    # route tree (public + protected)
 ├── config.ts     # VITE_* configuration
 └── main.tsx      # MSAL initialization, then render
